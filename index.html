@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>zener · seeing the hidden shape</title>
+  <meta name="description" content="A Zener card test. Each card is sealed as a hash before you guess, and your score is held up against chance.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="classic">
+  <header class="top">
+    <div class="title">
+      <h1>· zener ·</h1>
+      <p class="sub">seeing the hidden shape</p>
+    </div>
+    <nav class="modes" aria-label="Mode">
+      <button type="button" class="mode-btn" data-mode="classic" aria-pressed="true">Classic</button>
+      <button type="button" class="mode-btn" data-mode="matrix" aria-pressed="false">Matrix</button>
+    </nav>
+  </header>
+
+  <section class="tally" aria-live="polite">
+    <span>card <b id="card-no">1</b>/25</span>
+    <span>hits <b id="hits">0</b></span>
+    <span>chance <b id="expected">0.0</b></span>
+  </section>
+
+  <main>
+    <!-- Classic: one card face down -->
+    <section id="classic" class="view" aria-label="Classic mode">
+      <div class="table">
+        <div class="card" id="card" aria-label="Hidden card">
+          <div class="face back" aria-hidden="true"><span class="sigil">◇</span></div>
+          <div class="face front" id="card-front" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p class="hint" id="classic-hint">The card is sealed. What is it?</p>
+    </section>
+
+    <!-- Matrix: only the hashes -->
+    <section id="matrix" class="view" aria-label="Matrix mode" hidden>
+      <div class="screen" id="screen" role="log" aria-live="polite"></div>
+    </section>
+
+    <!-- End of a run -->
+    <section id="results" class="results" hidden aria-labelledby="results-title">
+      <h2 id="results-title">· the run ·</h2>
+      <div class="stats">
+        <div><span class="num" id="r-hits">0</span><span class="lbl">hits</span></div>
+        <div><span class="num">5</span><span class="lbl">by chance</span></div>
+        <div><span class="num" id="r-z">0.00</span><span class="lbl">z-score</span></div>
+      </div>
+      <p class="pline" id="r-p"></p>
+      <ol class="strip" id="r-strip" aria-label="Every card in the run"></ol>
+      <p class="verify" id="r-verify"></p>
+      <div class="actions">
+        <button type="button" id="btn-new" class="primary">New run</button>
+        <button type="button" id="btn-export">Export log</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="picks" id="picks" aria-label="Your guess"></footer>
+
+  <details class="about">
+    <summary>How it works</summary>
+    <p>A shuffled deck of 25 holds five of each symbol: circle, cross, wavy lines, square, star. Guess each card with the buttons, or keys 1 to 5.</p>
+    <p>Before you guess, the browser seals the card as a SHA-256 hash of its symbol, the time it was drawn and a secret nonce. After you guess, the symbol and nonce are revealed and anyone can re-hash them to check the card was fixed in advance.</p>
+    <p>In classic mode the seal goes quietly to the browser console. In matrix mode the seals are all you see. Chance is 1 in 5, so 5 hits out of 25 is what luck alone gives.</p>
+    <p>Nothing is stored or sent anywhere. The log lives in this tab until you export it.</p>
+    <label class="check-log">Check an exported log <input type="file" id="log-file" accept="application/json,.json"></label>
+    <p class="verify" id="file-verify"></p>
+  </details>
+
+  <script src="zener.js" defer></script>
+</body>
+</html>
