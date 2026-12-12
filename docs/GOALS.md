@@ -6,7 +6,7 @@
 - A run is a deck of 25 (five of each symbol), so chance is 1 in 5 and the expected score is 5.
 - Every run shows hits against chance plainly: hits, expected hits, and how unlikely the score is (a z-score or p-value). Misses count as much as hits.
 - The target is drawn with the browser's crypto randomness and sealed as a hash before you guess, so it can't change.
-- Guesses come from pick buttons: one row for shape, one for color.
+- Guesses come from five pick buttons, one per symbol.
 
 ## Two modes
 
@@ -18,17 +18,17 @@
 ### Matrix
 
 - No card at all. A black screen with white text, filling with the hashes as they're generated.
-- The same shape and color pick buttons along the bottom.
+- The same five pick buttons along the bottom.
 - This is the console made into the whole game: you stare at the sealed signal and guess what's inside.
 
 ## The sender
 
 The piece the classic test leaves out is a partner looking at the card and trying to send it. In both modes the browser plays the sender by default; a human partner is the next step.
 
-- A sender draws a card and "transmits" it by posting a hash of it in the shared log: shape, color, timestamp and a secret nonce.
+- A sender draws a card and "transmits" it by posting a hash of it in the shared log: symbol, timestamp and a secret nonce.
 - The receiver sees only the hash, guesses, then the sender reveals the plain card and nonce. Anyone can re-hash it and check the target was fixed before the guess.
 - So the signal really is in the logs, just sealed. The only way to read it early is the psychic way.
-- The nonce matters: without it, the 25 or so possible cards could be hashed and matched by brute force, which would be very effective telepathy.
+- The nonce matters: without it, the five possible symbols could be hashed and matched by brute force, which would be very effective telepathy.
 
 ## The log
 
@@ -36,10 +36,10 @@ The piece the classic test leaves out is a partner looking at the card and tryin
 - Any line can be verified after the fact, and a whole session can be exported and checked by someone else.
 - The log is part of the fun to read: it should look like a transmission record.
 
-## Shape and color
+## The deck
 
-- The five classic symbols, each with a color, so a card is shape + color.
-- Both modes ask for a shape guess and a color guess.
+- The classic Zener deck: circle, cross, wavy lines, square, star, printed plain, five of each in 25 cards.
+- No colors, so the target is one symbol and chance stays 1 in 5.
 
 ## Hosting
 
@@ -55,8 +55,6 @@ The piece the classic test leaves out is a partner looking at the card and tryin
 ## Open questions
 
 - With a human partner, how does the hash get from sender to receiver: copy and paste, a link, a shared log file, or a peer-to-peer channel?
-- How many colors, and which?
-- How is color scored: separately from shape, as partial credit, or as one combined target (which changes chance from 1 in 5)?
 - In matrix mode, does the screen show only the real hashes, or noise around them too?
 - Should the sender's timestamp be part of the target, or only part of the seal?
 - One guess per hash, or several guesses against one sending, for a "signal strength" read?
