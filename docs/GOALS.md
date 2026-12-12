@@ -26,6 +26,7 @@
 The piece the classic test leaves out is a partner looking at the card and trying to send it. In both modes the browser plays the sender by default; a human partner is the next step.
 
 - A sender draws a card and "transmits" it by posting a hash of it in the shared log: symbol, timestamp and a secret nonce.
+- Every hash always includes the timestamp, so no two hashes repeat and none can be memorized.
 - The receiver sees only the hash, guesses, then the sender reveals the plain card and nonce. Anyone can re-hash it and check the target was fixed before the guess.
 - So the signal really is in the logs, just sealed. The only way to read it early is the psychic way.
 - The nonce matters: without it, the five possible symbols could be hashed and matched by brute force, which would be very effective telepathy.
@@ -56,7 +57,6 @@ The piece the classic test leaves out is a partner looking at the card and tryin
 
 - With a human partner, how does the hash get from sender to receiver: copy and paste, a link, a shared log file, or a peer-to-peer channel?
 - In matrix mode, does the screen show only the real hashes, or noise around them too?
-- Should the sender's timestamp be part of the target, or only part of the seal?
 - One guess per hash, or several guesses against one sending, for a "signal strength" read?
 - Hash function: SHA-256 through Web Crypto is the obvious pick. Is there a reason to want something else?
 - Should runs ever be compared across people, or does every run stay local?
